@@ -15,4 +15,5 @@ urlpatterns = [
     path('form/get-all-questions/', core_views.get_all_questions),
     path('form/submit-answers/', core_views.submit_answers),
     path('form/get-user-submissions/', core_views.get_user_submissions),
+    path('gpt/get-advice/', core_views.get_advice),
 ]

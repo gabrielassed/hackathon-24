@@ -1,9 +1,13 @@
+from django import forms
 from django.contrib.auth.models import Group
 from django.db import transaction
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import viewsets, status
 from core.models import Answer, FormSubmission, User, Question
+from django.core.cache import cache
+from gpt4all import GPT4All
+from django.conf import settings
 
 from core.serializers import UserSerializer, GroupSerializer
 
@@ -82,10 +86,40 @@ def get_user_submissions(request):
     submissions_data = [
         {
             "id": submission.pk,
-            "submission_date": submission.submission_date,
+            "submission_date": submission.submission_date.strftime('%d/%m/%Y'),
             "score": submission.score
         }
         for submission in submissions
     ]
     
     return Response(submissions_data)
+
+
+@api_view(['GET'])
+def get_advice(request):
+    last_advice = cache.get('last_advice')
+
+    if last_advice:
+        return Response({"advice": last_advice})
+    
+    model = GPT4All(model_name="llama.gguf", model_path=settings.BASE_DIR, device="gpu")
+
+    last_form = FormSubmission.objects.filter(user=request.user).last()
+    answers = Answer.objects.filter(form_submission=last_form).select_related('question')
+
+    with model.chat_session() as session:
+        base_prompt = [
+            "Fiz recentemente um teste de felicidade e gostaria de verificar se você tem algum conselho para mim."
+            "Aqui estão as minhas últimas submissões:"
+        ]
+
+        for answer in answers:
+            base_prompt.append(f"Questão: {answer.question.text} - Resposta: {answer.value}")
+        
+        base_prompt.append("ME RESPONDA EM PORTUGUÊS BRASILEIRO")
+        base_prompt = "\n".join(base_prompt)
+
+        advice = session.generate(base_prompt, max_tokens=1024)
+        cache.set('last_advice', advice, 60 * 60 * 24)
+
+    return Response({"advice": advice})

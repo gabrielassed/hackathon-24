@@ -1,6 +1,9 @@
 import React from 'react'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
+const MedirFelicidade = React.lazy(() => import('./views/medir-felicidade/MedirFelicidade'))
+const Historico = React.lazy(() => import('./views/historico/Historico'))
+const Conselhos = React.lazy(() => import('./views/conselhos/Conselhos'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Typography = React.lazy(() => import('./views/theme/typography/Typography'))
 
@@ -53,10 +56,10 @@ const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
-  { path: '/dashboard', name: 'Dashboard', element: Dashboard },
-  { path: '/medir-felicidade', name: 'Medir Felicidade', element: Dashboard },
-  { path: '/historico', name: 'Histórico', element: Dashboard },
-  { path: '/conselhos', name: 'Conselhos', element: Dashboard },
+  { path: '/dashboard', name: 'Dashboard', element: Historico },
+  { path: '/medir-felicidade', name: 'Medir Felicidade', element: MedirFelicidade },
+  { path: '/historico', name: 'Histórico', element: Historico },
+  { path: '/conselhos', name: 'Conselhos', element: Conselhos },
   { path: '/theme', name: 'Theme', element: Colors, exact: true },
   { path: '/theme/colors', name: 'Colors', element: Colors },
   { path: '/theme/typography', name: 'Typography', element: Typography },
