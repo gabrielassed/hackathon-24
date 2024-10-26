@@ -9,6 +9,8 @@ class User(AbstractUser):
     )
     user_type = models.CharField(max_length=20, choices=USER_TYPES, default='individual')
     cep = models.CharField(max_length=8, null=True)
+    latitude = models.FloatField(null=True)
+    longitude = models.FloatField(null=True)
 
 
 class FormSubmission(models.Model):

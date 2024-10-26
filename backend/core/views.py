@@ -1,3 +1,5 @@
+import brazilcep
+from geopy.geocoders import Nominatim
 from django import forms
 from django.contrib.auth.models import Group
 from django.db import transaction
@@ -113,7 +115,16 @@ def save_cep(request):
     cep = request.data.get('cep')
 
     user.cep = cep
-    user.save(update_fields=['cep'])
+
+    endereco = brazilcep.get_address_from_cep(cep)
+
+    geolocator = Nominatim(user_agent="felizmente")
+    location = geolocator.geocode(f"{endereco['district']}, {endereco['city']} - {endereco['uf']}")
+
+    user.latitude = location.latitude
+    user.longitude = location.longitude
+
+    user.save(update_fields=['cep', 'latitude', 'longitude'])
 
     return Response({"success": True})
 
@@ -147,3 +158,25 @@ def get_advice(request):
         cache.set('last_advice', advice, 60 * 60 * 24)
 
     return Response({"advice": advice})
+
+
+@api_view(['GET'])
+def get_happiness(request):
+    all_users = User.objects.all()
+
+    # Inicializa uma lista para armazenar os dados de felicidade
+    happiness_data = []
+
+    # Para cada usuário, obter a última submissão manualmente
+    for user in all_users:
+        last_submission = FormSubmission.objects.filter(user=user).order_by('-submission_date').first()
+
+        if last_submission:
+            happiness_data.append({
+                "cep": last_submission.user.cep,
+                "latitude": last_submission.user.latitude,
+                "longitude": last_submission.user.longitude,
+                "score": round(last_submission.score, 2)
+            })
+
+    return Response(happiness_data)

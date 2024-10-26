@@ -18,4 +18,5 @@ urlpatterns = [
     path('user/get-user-info/', core_views.get_user_info),
     path('user/save-cep/', core_views.save_cep),
     path('gpt/get-advice/', core_views.get_advice),
+    path('geo/get-happiness/', core_views.get_happiness),
 ]
