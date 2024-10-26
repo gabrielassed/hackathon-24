@@ -1,9 +1,12 @@
+import { Container } from 'rsuite';
+import { Sidebar } from './components/Sidebar';
+
 function App() {
 
   return (
-    <>
-      <h1>Hello, world</h1>
-    </>
+    <Container>
+      <Sidebar />
+    </Container>
   )
 }
 
