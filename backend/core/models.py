@@ -13,6 +13,7 @@ class User(AbstractUser):
 class FormSubmission(models.Model):
     user = models.ForeignKey('core.User', on_delete=models.CASCADE)
     submission_date = models.DateTimeField(auto_now_add=True)
+    score = models.FloatField(null=True)
 
 
 class Question(models.Model):
