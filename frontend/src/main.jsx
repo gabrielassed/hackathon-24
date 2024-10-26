@@ -1,10 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { CustomProvider } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import ptBR from 'rsuite/locales/pt_BR';
+import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <CustomProvider locale={ptBR}>
+      <App />
+    </CustomProvider>
   </StrictMode>,
 )
