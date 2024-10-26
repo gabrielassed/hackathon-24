@@ -18,7 +18,7 @@ function prepareProgress(data) {
   data.forEach((item) => {
     newData.push({
       ...item,
-      answer: 1,
+      answer: null,
     });
   });
   return newData;
@@ -50,9 +50,43 @@ function Question({ currentQuestion, progress, setProgress }) {
   );
 }
 
+function ShowScore({ score }) {
+  const integerScore = Math.floor(score);
+  let result;
+
+  if (integerScore < 3) {
+    result = `Se você respondeu honestamente e obteve esse score
+baixo, recomendamos que procure observar seu estilo de
+vida e procure ajuda profissional para compreender melhor
+esses sentimentos e estabelecer uma avaliação mais
+apurada desse momento.`;
+  } else if (integerScore < 5) {
+    result = `Um score entre 3 e 5 pode ser uma média numérica exata
+de suas respostas de felicidade e infelicidade. Fortaleça,
+ainda mais, estes sentimentos com estilo de vida saudável,
+alimentação, laser, trabalho, atividades físicas e relações
+humanas afetivas e próximas, para se tornar uma pessoa
+ainda mais feliz.`;
+  } else {
+    result = `Se sentir feliz tem mais benefícios do que apenas sentir-se
+bem, porque a felicidade está relacionada a saúde, qualidade dos relacionamentos e desempenho acadêmico
+e profissional.`;
+  }
+
+  return (
+    <Panel header="Resultado" bordered>
+      <p>
+        Sua pontuação foi de <strong>{integerScore}</strong>.
+      </p>
+      <p>{result}</p>
+    </Panel>
+  );
+}
+
 export function Meter() {
   const [progress, setProgress] = useState(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(null);
 
   useEffect(() => {
     async function fetchProgress() {
@@ -62,22 +96,30 @@ export function Meter() {
     fetchProgress();
   }, []);
 
-  function handleSave() {
+  async function handleSave() {
     const answers = progress.map((item) => ({
       question: item.id,
       answer: item.answer,
     }));
-    axios.post('/form/submit-answers/', answers);
+    const { data } = await axios.post('/form/submit-answers/', answers);
+    if (data.success) {
+      setScore(data.score);
+    } else {
+      alert('Erro ao salvar respostas! Tente novamente.');
+    }
   }
 
   if (!progress) {
     return 'Carregando...';
   }
 
-  const percentage = (
-    (progress.filter((item) => item.answer).length / progress.length) *
-    100
-  ).toFixed(0);
+  if (score) {
+    return <ShowScore score={score} />;
+  }
+
+  const percentage = Math.floor(
+    (progress.filter((item) => item.answer).length / progress.length) * 100
+  );
 
   const allAnswered = progress.every((item) => item.answer);
 
@@ -108,6 +150,19 @@ export function Meter() {
             >
               <FaFloppyDisk className="mr-1" />
               Salvar
+            </Button>
+            <Button
+              appearance="primary"
+              onClick={() =>
+                setProgress(
+                  progress.map((item) => ({
+                    ...item,
+                    answer: Math.floor(Math.random() * 6) + 1,
+                  }))
+                )
+              }
+            >
+              Randomizar
             </Button>
             <Button
               disabled={currentQuestion === progress.length - 1}

@@ -68,10 +68,10 @@ def submit_answers(request):
         form_submission.score = final_score
         form_submission.save(update_fields=['score'])
         
-        return Response({"score": final_score}, status=status.HTTP_201_CREATED)
+        return Response({"success": True, "score": final_score}, status=status.HTTP_201_CREATED)
     
     except Exception as e:
-        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"success": False, "error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])
