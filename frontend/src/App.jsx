@@ -1,3 +1,4 @@
+import { BrowserRouter } from 'react-router-dom';
 import { Container } from 'rsuite';
 import { Sidebar } from './components/Sidebar';
 import { Router } from './routes';
@@ -5,8 +6,10 @@ import { Router } from './routes';
 function App() {
   return (
     <Container>
-      <Sidebar />
-      <Router />
+      <BrowserRouter>
+        <Sidebar />
+        <Router />
+      </BrowserRouter>
     </Container>
   );
 }
