@@ -85,18 +85,6 @@ function NavigationButtons({ currentQuestion, setCurrentQuestion, data, setData,
       </CButton>
       <CButton
         color="primary"
-        onClick={() => {
-          const newData = [...data]
-          newData.forEach((item) => {
-            item.answer = Math.floor(Math.random() * 6) + 1
-          })
-          setData(newData)
-        }}
-      >
-        Randomizar
-      </CButton>
-      <CButton
-        color="primary"
         disabled={currentQuestion === data.length - 1}
         onClick={() => setCurrentQuestion(currentQuestion + 1)}
       >

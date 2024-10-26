@@ -1,15 +1,11 @@
 import L from 'leaflet'
+import 'leaflet.heat'; // Importa o plugin de heatmap
 import React, { useEffect } from 'react'
 import requests from '../../tools/axios'
 
+// Criar ícones personalizados
 const userIcon = new L.Icon({
-  iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
-  iconSize: [32, 32],
-  iconAnchor: [16, 32],
-})
-
-const dbIcon = new L.Icon({
-  iconUrl: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+  iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png', // ícone vermelho para o usuário
   iconSize: [32, 32],
   iconAnchor: [16, 32],
 })
@@ -27,12 +23,18 @@ function Geofelicidade() {
       return map
     }
 
-    const addMarkersToMap = (map, data) => {
-      data.forEach((item) => {
+    const addHeatMap = (map, data) => {
+      const heatData = data.map((item) => {
         const { latitude, longitude, score } = item
-        const popupContent = `Felicidade: ${score}`
-        L.marker([latitude, longitude], { icon: dbIcon }).addTo(map).bindPopup(popupContent)
+        return [latitude, longitude, score / 10]
       })
+
+      L.heatLayer(heatData, {
+        radius: 25,
+        blur: 15,
+        maxZoom: 17,
+        max: 1,
+      }).addTo(map)
     }
 
     const fetchHappinessData = async (map) => {
@@ -40,7 +42,7 @@ function Geofelicidade() {
         const response = await requests.get('/geo/get-happiness/')
         const happinessData = response.data
 
-        addMarkersToMap(map, happinessData)
+        addHeatMap(map, happinessData)
       } catch (error) {
         console.error('Erro ao buscar os dados de felicidade:', error)
       }
