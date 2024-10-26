@@ -1,17 +1,9 @@
 import { Icon } from '@rsuite/icons';
 import { useState } from 'react';
-import { FaArrowLeft, FaArrowRight, FaGauge, FaReact } from 'react-icons/fa6';
-import { HStack, IconButton, Nav, Sidebar as SidebarComponent, Sidenav, Stack, Text } from 'rsuite';
+import { FaArrowLeft, FaArrowRight, FaGauge } from 'react-icons/fa6';
+import { IconButton, Nav, Sidebar as SidebarComponent, Sidenav, Stack } from 'rsuite';
+import { useStore } from '../../store';
 import './style.scss';
-
-const Brand = ({ expand }) => {
-    return (
-      <HStack className="page-brand" spacing={12}>
-        <FaReact size={26} />
-        {expand && <Text>OHC</Text>}
-      </HStack>
-    );
-  };
 
   const NavToggle = ({ expand, onChange }) => {
     return (
@@ -27,7 +19,12 @@ const Brand = ({ expand }) => {
   };
 
 export function Sidebar() {
+    const { isLogged } = useStore();
     const [expand, setExpand] = useState(true);
+
+    if (!isLogged) {
+        return null;
+    }
 
     return (
         <div className="sidebar-container">
