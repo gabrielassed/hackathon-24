@@ -4,6 +4,8 @@ const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const MedirFelicidade = React.lazy(() => import('./views/medir-felicidade/MedirFelicidade'))
 const Historico = React.lazy(() => import('./views/historico/Historico'))
 const Conselhos = React.lazy(() => import('./views/conselhos/Conselhos'))
+const Perfil = React.lazy(() => import('./views/perfil/Perfil'))
+const Geofelicidade = React.lazy(() => import('./views/geofelicidade/Geofelicidade'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Typography = React.lazy(() => import('./views/theme/typography/Typography'))
 
@@ -60,6 +62,8 @@ const routes = [
   { path: '/medir-felicidade', name: 'Medir Felicidade', element: MedirFelicidade },
   { path: '/historico', name: 'Histórico', element: Historico },
   { path: '/conselhos', name: 'Conselhos', element: Conselhos },
+  { path: '/perfil', name: 'Perfil', element: Perfil },
+  { path: '/geofelicidade', name: 'Geofelicidade', element: Geofelicidade },
   { path: '/theme', name: 'Theme', element: Colors, exact: true },
   { path: '/theme/colors', name: 'Colors', element: Colors },
   { path: '/theme/typography', name: 'Typography', element: Typography },

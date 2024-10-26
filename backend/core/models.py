@@ -8,6 +8,7 @@ class User(AbstractUser):
         ('company', 'Empresa'),
     )
     user_type = models.CharField(max_length=20, choices=USER_TYPES, default='individual')
+    cep = models.CharField(max_length=8, null=True)
 
 
 class FormSubmission(models.Model):

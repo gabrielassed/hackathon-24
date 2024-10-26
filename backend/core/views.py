@@ -96,6 +96,29 @@ def get_user_submissions(request):
 
 
 @api_view(['GET'])
+def get_user_info(request):
+    user = request.user
+    user_data = {
+        "username": user.username,
+        "email": user.email,
+        "cep": user.cep
+    }
+    
+    return Response(user_data)
+
+
+@api_view(['POST'])
+def save_cep(request):
+    user = request.user
+    cep = request.data.get('cep')
+
+    user.cep = cep
+    user.save(update_fields=['cep'])
+
+    return Response({"success": True})
+
+
+@api_view(['GET'])
 def get_advice(request):
     last_advice = cache.get('last_advice')
     new = request.query_params.get('new', False)
