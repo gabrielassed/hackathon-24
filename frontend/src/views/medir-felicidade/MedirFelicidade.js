@@ -35,6 +35,9 @@ function CurrentQuestion({ currentQuestion, data, setData }) {
 
   return (
     <>
+      <p className="text-center fs-4 text-secondary">
+        {currentQuestion + 1}/{data.length}
+      </p>
       <p className="text-center fs-3 text-primary">{text}</p>
       <div className="d-grid gap-2">
         {options.map((option) => (
