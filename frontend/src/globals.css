@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 .mr-1 {
   margin-right: 0.25rem;
 }
