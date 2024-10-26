@@ -15,8 +15,14 @@ function Conselhos() {
     fetchAdvice()
   }, [])
 
+  async function fetchNewAdvice() {
+    setData(null)
+    const response = await requests.get('/gpt/get-advice/?new=true')
+    setData(response.data.advice)
+  }
+
   if (!data) {
-    return <div>Carregando...</div>
+    return <div>Solicitando resposta à LLama... (pode demorar um pouco)</div>
   }
 
   const converter = new showdown.Converter()
@@ -25,7 +31,9 @@ function Conselhos() {
   return (
     <>
       <div className="d-flex justify-content-end mb-3">
-        <CButton color="primary">Gerar novo conselho</CButton>
+        <CButton color="primary" onClick={fetchNewAdvice}>
+          Gerar novo conselho
+        </CButton>
       </div>
       <p dangerouslySetInnerHTML={{ __html: htmlContent }}></p>
     </>

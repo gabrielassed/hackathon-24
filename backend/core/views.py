@@ -98,8 +98,9 @@ def get_user_submissions(request):
 @api_view(['GET'])
 def get_advice(request):
     last_advice = cache.get('last_advice')
+    new = request.query_params.get('new', False)
 
-    if last_advice:
+    if last_advice and not new:
         return Response({"advice": last_advice})
     
     model = GPT4All(model_name="llama.gguf", model_path=settings.BASE_DIR, device="gpu")
